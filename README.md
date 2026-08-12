@@ -1,98 +1,167 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚗 Mi Backend Carwash - API REST NestJS
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend para la gestión de servicios de lavado de vehículos y agenda de citas desarrollado con **NestJS** y documentado interactivamente con **Swagger (@nestjs/swagger)**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## 📌 Tabla de Contenidos
+- [Características](#-características)
+- [Requisitos Previos](#-requisitos-previos)
+- [Instalación y Configuración](#-instalación-y-configuración)
+- [Ejecución del Proyecto](#-ejecución-del-proyecto)
+- [Documentación Interactiva (Swagger)](#-documentación-interactiva-swagger)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Endpoints Principales](#-endpoints-principales)
+- [Scripts Disponibles](#-scripts-disponibles)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+## 🚀 Características
+- ⚡ **Framework NestJS v11**: Arquitectura modular, escalable y mantenible.
+- 📚 **Swagger / OpenAPI 3.0**: Documentación interactiva autogenerada y testeable directamente desde la UI (`/api/docs`).
+- ✅ **Validación de Datos DTO**: Pipes de validación global mediante `class-validator` y `class-transformer`.
+- 🚘 **Módulo de Servicios (`/services`)**: CRUD completo para paquetes de lavado de autos (Express, Detallado Interior, Cerámico, etc.).
+- 📅 **Módulo de Citas (`/appointments`)**: Gestión de reservas, estados de atención (`PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`) y filtrados.
 
+---
+
+## 📋 Requisitos Previos
+
+Asegúrate de contar con los siguientes elementos instalados en tu entorno local:
+
+- **Node.js**: `v18.x` o superior (Recomendado `v20+`)
+- **Gestor de Paquetes**: `pnpm` (recomendado) o `npm` / `yarn`
+- **Git**: Para clonar el repositorio.
+
+---
+
+## 📦 Instalación y Configuración
+
+Sigue estos pasos para descargar e instalar el proyecto en tu máquina local:
+
+### 1. Clonar el repositorio
 ```bash
-$ pnpm install
+git clone <URL_DEL_REPOSITORIO>
+cd mi-backend-carwash
 ```
 
-## Compile and run the project
+### 2. Instalación de dependencias
+Utiliza tu gestor de paquetes preferido:
 
 ```bash
-# development
-$ pnpm run start
+# Con PNPM (Recomendado)
+pnpm install
 
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+# Con NPM
+npm install
 ```
 
-## Run tests
+---
+
+## 🏁 Ejecución del Proyecto
+
+### Modo Desarrollo (con auto-reload / watch mode)
+```bash
+# Con PNPM
+pnpm start:dev
+
+# Con NPM
+npm run start:dev
+```
+
+El servidor iniciará por defecto en `http://localhost:3000`.
+
+### Modo Producción
+```bash
+# 1. Compilar el proyecto TypeScript
+pnpm build
+
+# 2. Ejecutar la compilación en dist/
+pnpm start:prod
+```
+
+---
+
+## 📚 Documentación Interactiva (Swagger)
+
+Una vez ejecutado el servidor, puedes acceder a la interfaz gráfica interactiva de Swagger donde podrás visualizar todas las rutas, DTOs de entrada, esquemas de respuesta y probar las peticiones HTTP directamente:
+
+👉 **URL de Swagger UI**: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
+
+---
+
+## 📁 Estructura del Proyecto
+
+```text
+mi-backend-carwash/
+├── src/
+│   ├── main.ts                    # Punto de entrada principal (Swagger, Pipes)
+│   ├── app.module.ts              # Módulo raíz de la aplicación
+│   ├── app.controller.ts          # Controlador raíz de prueba
+│   ├── app.service.ts             # Servicio raíz
+│   ├── services/                  # Módulo de Servicios de Lavado
+│   │   ├── dto/                   # Data Transfer Objects (CreateServiceDto, UpdateServiceDto)
+│   │   ├── entities/              # Modelo/Entidad de Servicio (CarWashService)
+│   │   ├── services.controller.ts # Endpoints REST de servicios
+│   │   ├── services.service.ts    # Lógica de negocio de servicios
+│   │   └── services.module.ts     # Módulo NestJS de servicios
+│   └── appointments/              # Módulo de Citas y Reservas
+│       ├── dto/                   # DTOs de Citas (CreateAppointmentDto)
+│       ├── entities/              # Entidad de Cita y Enum de estados
+│       ├── appointments.controller.ts # Endpoints REST de citas
+│       ├── appointments.service.ts    # Lógica de negocio de citas
+│       └── appointments.module.ts     # Módulo NestJS de citas
+├── test/                          # Pruebas e2e y unitarias
+├── nest-cli.json                  # Configuración de la CLI de NestJS
+├── package.json                   # Dependencias y scripts del proyecto
+└── tsconfig.json                  # Configuración de TypeScript
+```
+
+---
+
+## 🛣️ Endpoints Principales
+
+### 1. Servicios de Carwash (`/services`)
+
+| Método | Endpoint | Descripción | Swagger Tag |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/services` | Listar todos los servicios (filtro opcional por `?category=EXPRESS`) | `Servicios de Carwash` |
+| `GET` | `/services/:id` | Obtener un servicio por su ID | `Servicios de Carwash` |
+| `POST` | `/services` | Crear un nuevo servicio de lavado | `Servicios de Carwash` |
+| `PATCH` | `/services/:id` | Actualizar parcialmente un servicio | `Servicios de Carwash` |
+| `DELETE` | `/services/:id` | Eliminar un servicio | `Servicios de Carwash` |
+
+### 2. Citas y Reservas (`/appointments`)
+
+| Método | Endpoint | Descripción | Swagger Tag |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/appointments` | Listar citas (filtro opcional por `?status=PENDING`) | `Citas y Reservas` |
+| `GET` | `/appointments/:id` | Obtener detalle de una cita | `Citas y Reservas` |
+| `POST` | `/appointments` | Agendar una nueva cita | `Citas y Reservas` |
+| `PATCH` | `/appointments/:id/status` | Actualizar el estado de la cita | `Citas y Reservas` |
+| `DELETE` | `/appointments/:id` | Cancelar/Eliminar una cita | `Citas y Reservas` |
+
+---
+
+## 🛠️ Scripts Disponibles
+
+En el archivo `package.json` dispones de los siguientes scripts útiles:
 
 ```bash
-# unit tests
-$ pnpm run test
+# Formatear código con Prettier
+pnpm format
 
-# e2e tests
-$ pnpm run test:e2e
+# Analizar errores de código con ESLint
+pnpm lint
 
-# test coverage
-$ pnpm run test:cov
+# Ejecutar pruebas unitarias con Jest
+pnpm test
+
+# Ver cobertura de pruebas
+pnpm test:cov
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📄 Licencia
+Este proyecto es código abierto y está distribuido bajo la licencia [MIT](LICENSE).
